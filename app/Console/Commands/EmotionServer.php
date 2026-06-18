@@ -83,7 +83,7 @@ class EmotionServer extends Command
     private function checkHealth(): bool
     {
         try {
-            $response = \Illuminate\Support\Facades\Http::timeout(2)->get('http://127.0.0.1:5000/health');
+            $response = \Illuminate\Support\Facades\Http::timeout(2)->get('http://127.0.0.1:7000/health');
             return $response->successful();
         } catch (\Exception $e) {
             return false;

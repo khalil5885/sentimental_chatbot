@@ -34,8 +34,8 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-    'emotion' => [
-    'python_path' => env('EMOTION_PYTHON_PATH', 'python'),
-],
+       'emotion' => [
+        'python_path' => env('EMOTION_PYTHON_PATH', 'python'),
+    ],
 
 ];

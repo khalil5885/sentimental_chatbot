@@ -16,7 +16,7 @@ class EmotionController extends Controller
         $text = $request->input('text');
 
         try {
-            $response = Http::timeout(30)->post('http://127.0.0.1:5000/detect', [
+            $response = Http::timeout(30)->post('http://127.0.0.1:7000/detect', [
                 'text' => $text
             ]);
 

@@ -9,10 +9,10 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 
-// ─── Local Emotion Detection Test ─────────────────
+// ─── Public / Test Routes ─────────────────────────
 Route::get('/test-emotion', function () {
     try {
-        $response = Http::timeout(60)->post('http://127.0.0.1:5000/detect', [
+        $response = Http::timeout(60)->post('http://127.0.0.1:7000/detect', [
             'text' => 'Je suis vraiment frustré par votre service'
         ]);
         return $response->json();
@@ -25,10 +25,10 @@ Route::get('/test-emotion', function () {
     }
 });
 
-
+// ─── Token-Based Auth Routes (Sanctum) ────────────
 Route::middleware(['auth:sanctum'])->group(function () {
     
-    // ─── User ──────────────────────────────────────
+    // User info
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
@@ -38,6 +38,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/chats', [ChatController::class, 'store']);
     Route::get('/chats/{chat}', [ChatController::class, 'show']);
     Route::delete('/chats/{chat}', [ChatController::class, 'destroy']);
+    Route::get('/chats/{chat}/messages', [MessageController::class, 'index']);
 
     // ─── Messages ──────────────────────────────────
     Route::post('/chats/{chat}/messages', [MessageController::class, 'store']);
@@ -45,7 +46,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     // ─── Knowledge Base (user search) ──────────────
     Route::get('/knowledge-base/search', [KnowledgeBaseController::class, 'search']);
     
-    // ─── Emotion Detection (local) ─────────────────
+    // ─── Emotion Detection ─────────────────────────
     Route::post('/emotion/detect', [EmotionController::class, 'detect']);
 
     // ─── Admin Routes ─────────────────────────────
@@ -54,7 +55,6 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::get('/users', [AdminController::class, 'users']);
         Route::get('/conversations', [AdminController::class, 'conversations']);
         
-        // Knowledge base management
         Route::get('/knowledge-base', [KnowledgeBaseController::class, 'index']);
         Route::post('/knowledge-base', [KnowledgeBaseController::class, 'store']);
     });
