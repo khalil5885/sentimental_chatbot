@@ -1,0 +1,17 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PIP_DEFAULT_TIMEOUT=1000
+ENV PIP_RETRIES=10
+
+COPY requirements-emotion.txt ./
+RUN pip install --no-cache-dir -r requirements-emotion.txt
+
+COPY emotion_api.py ./
+
+EXPOSE 5000
+
+CMD ["python", "emotion_api.py"]

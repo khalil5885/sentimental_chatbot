@@ -1,0 +1,96 @@
+[33mcommit 3aaf5bdcfb3f66f9361dc52d15e43f95f7fe1e57[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Khalil <khalil5885@gmail.com>
+Date:   Sun Jun 14 00:46:12 2026 +0100
+
+    init: Laravel 11 backend scaffold with Breeze API auth
+
+ .editorconfig                                      |   18 [32m+[m
+ .env.example                                       |   65 [32m+[m
+ .gitattributes                                     |   11 [32m+[m
+ .gitignore                                         |   40 [32m+[m
+ .npmrc                                             |    2 [32m+[m
+ app/Console/Commands/EmotionServer.php             |   92 [32m+[m
+ app/Http/Controllers/AdminController.php           |   42 [32m+[m
+ .../Auth/AuthenticatedSessionController.php        |   40 [32m+[m
+ .../EmailVerificationNotificationController.php    |   25 [32m+[m
+ .../Controllers/Auth/NewPasswordController.php     |   53 [32m+[m
+ .../Auth/PasswordResetLinkController.php           |   39 [32m+[m
+ .../Controllers/Auth/RegisteredUserController.php  |   42 [32m+[m
+ .../Controllers/Auth/VerifyEmailController.php     |   31 [32m+[m
+ app/Http/Controllers/ChatController.php            |   52 [32m+[m
+ app/Http/Controllers/Controller.php                |   12 [32m+[m
+ app/Http/Controllers/EmotionController.php         |   43 [32m+[m
+ app/Http/Controllers/KnowledgeBaseController.php   |   40 [32m+[m
+ app/Http/Controllers/MessageController.php         |   78 [32m+[m
+ app/Http/Middleware/EnsureEmailIsVerified.php      |   27 [32m+[m
+ app/Http/Middleware/EnsureUserIsAdmin.php          |   19 [32m+[m
+ app/Http/Requests/Auth/LoginRequest.php            |   86 [32m+[m
+ app/Models/Chat.php                                |   26 [32m+[m
+ app/Models/KnowledgeBase.php                       |   15 [32m+[m
+ app/Models/Message.php                             |   24 [32m+[m
+ app/Models/User.php                                |   32 [32m+[m
+ app/Policies/ChatPolicy.php                        |   19 [32m+[m
+ app/Providers/AppServiceProvider.php               |   30 [32m+[m
+ app/Providers/EmotionServerServiceProvider.php     |   63 [32m+[m
+ app/Services/EmotionService.php                    |  217 [32m+[m
+ artisan                                            |   18 [32m+[m
+ bootstrap/app.php                                  |   28 [32m+[m
+ bootstrap/cache/.gitignore                         |    2 [32m+[m
+ bootstrap/providers.php                            |    6 [32m+[m
+ cd                                                 |    0
+ compose.yaml                                       |   56 [32m+[m
+ composer.json                                      |   89 [32m+[m
+ composer.lock                                      | 8559 [32m++++++++++++++++++++[m
+ config/app.php                                     |  126 [32m+[m
+ config/auth.php                                    |  117 [32m+[m
+ config/cache.php                                   |  136 [32m+[m
+ config/cors.php                                    |   36 [32m+[m
+ config/database.php                                |  184 [32m+[m
+ config/filesystems.php                             |   80 [32m+[m
+ config/logging.php                                 |  132 [32m+[m
+ config/mail.php                                    |  118 [32m+[m
+ config/queue.php                                   |  129 [32m+[m
+ config/sanctum.php                                 |   87 [32m+[m
+ config/services.php                                |   41 [32m+[m
+ config/session.php                                 |  233 [32m+[m
+ database/.gitignore                                |    1 [32m+[m
+ database/factories/UserFactory.php                 |   45 [32m+[m
+ .../0001_01_01_000000_create_users_table.php       |   48 [32m+[m
+ .../0001_01_01_000001_create_cache_table.php       |   35 [32m+[m
+ .../0001_01_01_000002_create_jobs_table.php        |   59 [32m+[m
+ ..._185437_create_personal_access_tokens_table.php |   33 [32m+[m
+ .../2026_06_11_200719_create_chats_table.php       |   34 [32m+[m
+ .../2026_06_11_200957_create_messages_table.php    |   49 [32m+[m
+ ...6_06_11_201137_create_knowledge_bases_table.php |   35 [32m+[m
+ database/seeders/DatabaseSeeder.php                |   25 [32m+[m
+ dc                                                 |    0
+ emotion_api.py                                     |   46 [32m+[m
+ php                                                |    0
+ phpunit.xml                                        |   35 [32m+[m
+ public/.htaccess                                   |   25 [32m+[m
+ public/favicon.ico                                 |    0
+ public/index.php                                   |   20 [32m+[m
+ public/robots.txt                                  |    2 [32m+[m
+ resources/views/.gitkeep                           |    1 [32m+[m
+ routes/api.php                                     |   61 [32m+[m
+ routes/auth.php                                    |   36 [32m+[m
+ routes/console.php                                 |    8 [32m+[m
+ routes/web.php                                     |    9 [32m+[m
+ storage/app/.gitignore                             |    4 [32m+[m
+ storage/app/private/.gitignore                     |    2 [32m+[m
+ storage/app/public/.gitignore                      |    2 [32m+[m
+ storage/framework/.gitignore                       |    9 [32m+[m
+ storage/framework/cache/.gitignore                 |    3 [32m+[m
+ storage/framework/cache/data/.gitignore            |    2 [32m+[m
+ storage/framework/sessions/.gitignore              |    2 [32m+[m
+ storage/framework/testing/.gitignore               |    2 [32m+[m
+ storage/framework/views/.gitignore                 |    2 [32m+[m
+ storage/logs/.gitignore                            |    2 [32m+[m
+ tests/Feature/Auth/AuthenticationTest.php          |   47 [32m+[m
+ tests/Feature/Auth/EmailVerificationTest.php       |   49 [32m+[m
+ tests/Feature/Auth/PasswordResetTest.php           |   49 [32m+[m
+ tests/Feature/Auth/RegistrationTest.php            |   24 [32m+[m
+ tests/Feature/ExampleTest.php                      |   19 [32m+[m
+ tests/TestCase.php                                 |   10 [32m+[m
+ tests/Unit/ExampleTest.php                         |   16 [32m+[m
+ 89 files changed, 12311 insertions(+)
