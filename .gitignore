@@ -1,0 +1,65 @@
+# =============================================================
+# ROOT .gitignore — sentimental_chatBot
+# Covers: Laravel backend, React/Vite frontend, Docker, Python
+# =============================================================
+
+# ----- Dependencies ------------------------------------------
+backend_bot/vendor/
+frontend_bot/node_modules/
+
+# ----- Frontend Build Output ---------------------------------
+frontend_bot/dist/
+backend_bot/public/build/
+backend_bot/public/storage
+
+# ----- Laravel Environment & Security ------------------------
+backend_bot/.env
+backend_bot/.env.backup
+backend_bot/.env.production
+backend_bot/storage/*.key
+
+# ----- Laravel Runtime Caches --------------------------------
+# NOTE: The storage sub-.gitignore files are intentionally kept
+# because they commit empty directories that Laravel requires
+# at runtime. Rules here are belt-and-suspenders extras.
+backend_bot/bootstrap/cache/*.php
+backend_bot/.phpunit.result.cache
+backend_bot/.php_cs.cache
+
+# ----- Databases ---------------------------------------------
+backend_bot/*.sqlite
+backend_bot/*.sqlite-journal
+backend_bot/database/*.sqlite
+backend_bot/database/*.sqlite-journal
+
+# ----- Python (venv, ML model cache) -------------------------
+backend_bot/venv/
+backend_bot/emotion_env/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# ----- Docker ------------------------------------------------
+.env.docker.local
+docker-compose.override.yml
+
+# ----- General Secrets & Certs -------------------------------
+.env
+*.pem
+*.key
+
+# ----- IDE ---------------------------------------------------
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# ----- OS ----------------------------------------------------
+.DS_Store
+Thumbs.db
