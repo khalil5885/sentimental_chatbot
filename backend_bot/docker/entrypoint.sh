@@ -1,25 +1,24 @@
 #!/bin/sh
 set -e
 
-if [ ! -f .env ]; then
-    cp .env.example .env
-fi
+echo "=== Laravel Container Startup ==="
 
-mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache database
+# Create required directories
+mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 
-SQLITE_DATABASE="${DB_DATABASE:-/var/www/html/database/database.sqlite}"
+# Fix permissions
+chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache 2>/dev/null || true
+chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache 2>/dev/null || true
 
-if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
-    mkdir -p "$(dirname "$SQLITE_DATABASE")"
-    if [ ! -f "$SQLITE_DATABASE" ]; then
-        touch "$SQLITE_DATABASE"
-    fi
-fi
-
-if ! grep -q '^APP_KEY=base64:' .env; then
-    php artisan key:generate --force
-fi
-
+# Run migrations
+echo "Running migrations..."
 php artisan migrate --force
 
+# Generate key only if APP_KEY is NOT set in environment
+if [ -z "$APP_KEY" ]; then
+    echo "Generating APP_KEY..."
+    php artisan key:generate
+fi
+
+echo "=== Starting server ==="
 exec "$@"

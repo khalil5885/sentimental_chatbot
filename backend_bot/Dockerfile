@@ -29,4 +29,4 @@ RUN chmod +x /usr/local/bin/backend-entrypoint \
 EXPOSE 8000
 
 ENTRYPOINT ["backend-entrypoint"]
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]

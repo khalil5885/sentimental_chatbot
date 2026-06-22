@@ -37,7 +37,8 @@ class EmotionServerServiceProvider extends ServiceProvider
     private function isServerRunning(): bool
     {
         try {
-            $response = Http::timeout(2)->get('http://127.0.0.1:5000/health');
+            $url = rtrim(env('EMOTION_API_URL', 'http://127.0.0.1:5000'), '/') . '/health';
+            $response = Http::timeout(2)->get($url);
             return $response->successful();
         } catch (\Exception $e) {
             return false;

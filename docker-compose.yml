@@ -4,12 +4,15 @@ services:
     build:
       context: ./backend_bot
       dockerfile: Dockerfile
+    env_file:
+      - .env.docker
+      - .env.docker.local
     ports:
-      - "8000:8000"
+      - "8001:8000"
     environment:
       APP_ENV: local
       APP_DEBUG: "true"
-      APP_URL: http://localhost:8000
+      APP_URL: http://localhost:8001
       FRONTEND_URL: http://localhost:8501
       # Database Configuration for MySQL
       DB_CONNECTION: mysql
@@ -61,7 +64,7 @@ services:
       context: ./frontend_bot
       dockerfile: Dockerfile
       args:
-        VITE_API_URL: http://localhost:8000
+        VITE_API_URL: http://localhost:8001
     ports:
       - "8501:80"
     depends_on:

@@ -12,14 +12,16 @@ use Illuminate\Http\Request;
 // ─── Local Emotion Detection Test ─────────────────
 Route::get('/test-emotion', function () {
     try {
-        $response = Http::timeout(60)->post('http://127.0.0.1:5000/detect', [
+        $url = rtrim(env('EMOTION_API_URL', 'http://127.0.0.1:5000'), '/') . '/detect';
+
+        $response = Http::timeout(60)->post($url, [
             'text' => 'Je suis vraiment frustré par votre service'
         ]);
         return $response->json();
     } catch (\Illuminate\Http\Client\ConnectionException $e) {
         return response()->json([
             'error' => 'Emotion server not running',
-            'message' => 'Run: emotion_env\Scripts\activate && python emotion_api.py',
+            'message' => 'Check EMOTION_API_URL and make sure the emotion service is running.',
             'details' => $e->getMessage()
         ], 503);
     }
