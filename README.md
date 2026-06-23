@@ -228,10 +228,10 @@ emotion_env\Scripts\activate          # Windows
 # source emotion_env/bin/activate     # macOS/Linux
 
 # Install dependencies
-pip install -r requirements.emotion.txt
+pip install -r requirements-emotion.txt
 
 # Run the Flask service
-python emotion_server.py
+python emotion_api.py
 # → http://localhost:5000
 ```
 

@@ -12,6 +12,13 @@ class EmotionService
      */
     public static function detect(string $text): array
     {
+        // 1. Try French keyword fallback first (more reliable for French)
+        $fallback = self::fallbackDetection($text);
+        if ($fallback['source'] === 'fallback-keywords') {
+            return $fallback;
+        }
+
+        // 2. If no keywords matched, use the AI model
         try {
             $emotionUrl = rtrim(env('EMOTION_API_URL', 'http://127.0.0.1:5000'), '/') . '/detect';
 
@@ -150,35 +157,87 @@ class EmotionService
                 'nul',
                 'horrible',
                 'marre',
+                'pas content',
+                'pas contente',
+                'énervé',
+                'énervée',
+                'agacé',
+                'agacée',
+                'exaspéré',
+                'exaspérée',
+                'rage',
+                'rager',
             ],
 
             'frustrated' => [
                 'frustré',
+                'frustrée',
                 'bloqué',
+                'bloquée',
                 'compliqué',
                 'ça marche pas',
                 'problème',
+                'galère',
+                'pénible',
+                'difficile',
+                'impossible',
+                'coincé',
+                'coincée',
             ],
 
             'sad' => [
                 'triste',
                 'déçu',
+                'déçue',
                 'malheureux',
+                'malheureuse',
                 'déprimé',
+                'déprimée',
+                'pleurer',
+                'pleure',
+                'chagrin',
+                'peine',
+                'mal',
+                'souffre',
+                'souffrir',
             ],
 
             'stress' => [
                 'stressé',
+                'stressée',
                 'anxieux',
+                'anxieuse',
                 'pression',
                 'fatigué',
+                'fatiguée',
+                'panique',
+                'angoisse',
+                'angoissé',
+                'angoissée',
+                'overwhelmed',
+                'débordé',
+                'débordée',
             ],
 
             'happy' => [
                 'heureux',
+                'heureuse',
                 'génial',
                 'super',
                 'excellent',
+                'formidable',
+                'magnifique',
+                'gai',
+                'gaie',
+                'content',
+                'contente',
+                'joie',
+                'sourire',
+                'rire',
+                'rigoler',
+                'amour',
+                'adore',
+                'admirer',
             ],
 
             'satisfied' => [
@@ -186,6 +245,13 @@ class EmotionService
                 'parfait',
                 'résolu',
                 'satisfait',
+                'satisfaite',
+                'bravo',
+                'bien joué',
+                'excellent travail',
+                'nickel',
+                'top',
+                'cool',
             ],
         ];
 

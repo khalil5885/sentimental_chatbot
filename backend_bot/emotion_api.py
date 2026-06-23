@@ -1,10 +1,11 @@
 import threading
-
 from flask import Flask, request, jsonify
 from transformers import pipeline
 
 app = Flask(__name__)
-MODEL_NAME = "SamLowe/roberta-base-go_emotions"
+
+# MULTILINGUAL model — supports French, English, Spanish, Arabic, Dutch, Turkish
+MODEL_NAME = "AnasAlokla/multilingual_go_emotions"
 classifier = None
 model_error = None
 model_lock = threading.Lock()
@@ -15,13 +16,13 @@ def load_model():
     if classifier is None:
         with model_lock:
             if classifier is None:
-                print("Loading emotion model... This may take a minute on first run.", flush=True)
+                print(f"Loading {MODEL_NAME}... This may take a minute on first run.", flush=True)
                 try:
                     classifier = pipeline(
                         "text-classification",
                         model=MODEL_NAME,
                         top_k=None,
-                        device=-1  # Use CPU. Set to 0 if you have a GPU
+                        device=-1
                     )
                     model_error = None
                     print("Model loaded successfully!", flush=True)
@@ -49,7 +50,7 @@ def detect_emotion():
     # Run inference
     results = load_model()(text)
     
-    # Format response to match Hugging Face API structure
+    # Format response — same structure as before for compatibility
     formatted = []
     for item in results[0]:
         formatted.append({

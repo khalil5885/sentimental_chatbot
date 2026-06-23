@@ -15,7 +15,7 @@ Route::get('/test-emotion', function () {
         $url = rtrim(env('EMOTION_API_URL', 'http://127.0.0.1:5000'), '/') . '/detect';
 
         $response = Http::timeout(60)->post($url, [
-            'text' => 'Je suis vraiment frustré par votre service'
+            'text' => 'i feel frustrated and angry',
         ]);
         return $response->json();
     } catch (\Illuminate\Http\Client\ConnectionException $e) {
